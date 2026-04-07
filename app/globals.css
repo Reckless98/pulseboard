@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #f6efe6;
+  --foreground: #2f231b;
+  --color-canvas: #f6efe6;
+  --color-panel: #fffaf4;
+  --color-panel-strong: #f8ead7;
+  --color-line: #e5d4c1;
+  --color-border: #dbc7b2;
+  --color-ink-soft: #674f3c;
+  --color-muted-foreground: #6f5a48;
+  --color-amber: #f4a65a;
+  --color-amber-strong: #de7e35;
+  --color-mint: #97c9b4;
+  --color-rose: #e7b1a0;
+  --color-lilac: #b8add9;
+  --color-success: #4d8c66;
+  --color-warning: #b57136;
+  --color-danger: #b25642;
+  --shadow-soft: 0 22px 55px -34px rgba(92, 56, 27, 0.4);
+  --shadow-card: 0 14px 32px -22px rgba(84, 49, 23, 0.26);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-canvas: var(--color-canvas);
+  --color-panel: var(--color-panel);
+  --color-panel-strong: var(--color-panel-strong);
+  --color-line: var(--color-line);
+  --color-border: var(--color-border);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-muted-foreground: var(--color-muted-foreground);
+  --color-amber: var(--color-amber);
+  --color-amber-strong: var(--color-amber-strong);
+  --color-mint: var(--color-mint);
+  --color-rose: var(--color-rose);
+  --color-lilac: var(--color-lilac);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-danger: var(--color-danger);
+  --font-sans: var(--font-plus-jakarta);
+  --font-display: var(--font-fraunces);
+}
+
+.dark {
+  --background: #1d1713;
+  --foreground: #f7eee4;
+  --color-canvas: #1d1713;
+  --color-panel: #261d18;
+  --color-panel-strong: #33261e;
+  --color-line: #433327;
+  --color-border: #564232;
+  --color-ink-soft: #d8bda5;
+  --color-muted-foreground: #c8b09c;
+  --color-amber: #f1a968;
+  --color-amber-strong: #f8bf80;
+  --color-mint: #7bb19c;
+  --color-rose: #d49c8d;
+  --color-lilac: #9f94c8;
+  --color-success: #8bc39f;
+  --color-warning: #e1a268;
+  --color-danger: #d98673;
+  --shadow-soft: 0 26px 60px -30px rgba(0, 0, 0, 0.58);
+  --shadow-card: 0 16px 42px -26px rgba(0, 0, 0, 0.6);
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-plus-jakarta), sans-serif;
+  background-image:
+    radial-gradient(circle at top left, rgba(244, 166, 90, 0.18), transparent 24rem),
+    radial-gradient(circle at bottom right, rgba(151, 201, 180, 0.16), transparent 22rem);
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  outline-color: rgba(222, 126, 53, 0.45);
+}
+
+.surface {
+  background: color-mix(in srgb, var(--color-panel) 88%, white 12%);
+  border: 1px solid color-mix(in srgb, var(--color-border) 72%, white 28%);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-strong {
+  background: color-mix(in srgb, var(--color-panel-strong) 92%, white 8%);
+  border: 1px solid color-mix(in srgb, var(--color-border) 84%, white 16%);
+  box-shadow: var(--shadow-soft);
+}
+
+.eyebrow {
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.text-gradient {
+  background-image: linear-gradient(120deg, var(--color-amber-strong), #f3bb75 55%, #7fae9a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grid-ambient {
+  background-image:
+    linear-gradient(to right, rgba(219, 199, 178, 0.3) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(219, 199, 178, 0.26) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
